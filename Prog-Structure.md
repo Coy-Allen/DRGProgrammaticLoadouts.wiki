@@ -1,4 +1,4 @@
-The Prog structure is defined as the whole text input field. It is split into statements, commands, and arguments. Some commands are context sensitive and change depending on what the next commands are.
+The Prog structure is defined as the whole text input field. It is split into statements, commands, and arguments. Some commands are context sensitive and change depending on what the _**next**_ commands are.
 
 ## Version and Character Check Header
 Every Prog Structure should have a version and character number as the first line of the file. This makes sure that old Prog Structures don't get interpreted with new rulesets if they ever become incompatible. The character check is just a simple count of how many characters are in The Prog Structure _**including the header and comments**_. The version and header are separated by a colon.
