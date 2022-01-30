@@ -39,8 +39,24 @@ Condition ...
 False ...
 ```
 ## Condition Command
-The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/))
-The Condition command is context sensitive. The first condition command will behave differently if it is not the only Condition command in a statement. 
+The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand`.
 
+The Condition command is context sensitive. The first condition command will behave differently if it is not the only Condition command in a statement. If only one Condition command is present in a Statement it behaves as described, otherwise the first condition also treats the results of the other Conditions as arguments. The context sensitive version of the command does not need any arguments beyond the actual Boolean condition.
+
+A Condition with no test cases is only valid if it is in a context sensitive state.\
+A Condition with one test case will always return the test case as is and ignore the Boolean operator.\
+A Condition with more than one test case will chain together the Boolean operator with each test one after another.
+
+This context sensitivity allows for 1 deep nested conditions. Reminder that A can be removed here and this will still be valid.
+```
+Condition xor A
+Condition nand B C D
+Condition or E F G
+Condition nor H
+```
+would be the same as this pseudo code.
+```
+(((A xor ((B nand C) nand D)) xor ((E or F) or G)) xor H)
+```
 
 ## True and False / "Then" Commands
