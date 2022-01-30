@@ -51,13 +51,23 @@ This context sensitivity allows for 1 deep nested conditions. Reminder that A ca
 ```
 Condition xor A
 Condition nand B C D
-Condition or E F G
+Condition or E !F G
 Condition nor H
 ```
 would be the same as this pseudo code.
 ```
-(((A xor ((B nand C) nand D)) xor ((E or F) or G)) xor H)
+(((A xor ((B nand C) nand D)) xor ((E or (not F)) or G)) xor H)
 ```
 
 ## True and False / "Then" Commands
 The `True` and `False` commands are synthetically the same and only differ logically. Once all conditions are processed the final Boolean determines which "Then" command is ran. It goes down the statement line by line and skipping any commands that are not the correct Boolean. For the commands that are ran, it will run each argument from left to right (see [Then Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Then-Arguments/)).
+
+Since each command is checked individually you can split a "Then" command across multiple lines for readability or organization.
+```
+condition and True
+True Will_Run_1st Will_Run_2nd
+True Will_Run_3rd
+False Wont_Run_1st
+True Will_Run_4th
+False Wont_Run_2nd
+```
