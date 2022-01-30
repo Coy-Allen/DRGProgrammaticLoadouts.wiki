@@ -9,7 +9,7 @@ The simplest argument. will always return true. Useful for manually enabling or 
 ### Complexity and Duration
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer plus one equals the current mission's complexity/duration.
 
-`Complexity:0` `!Duration:1`
+`Complexity:0` `Duration:2`
 
 ### Structure
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer current mission's structure. DRG returns "Single Mission" when no mission is selected. This is an Enum in DRG so the mapping is as follows:\
@@ -57,6 +57,8 @@ Secondary Objective Indexes:\
 6 = Gunk Seed,
 7 = Hollomite
 
+`Objective1:1` `Objective2:4`
+
 ### Anomaly
 Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows [WARNING: I don't know if this is mapped correctly]:\
 0 = ,
@@ -67,6 +69,8 @@ Takes an integer between 0 and 7 as its first part. Returns true if the given in
 5 = ,
 6 = ,
 7 = 
+
+`Anomaly:3`
 
 ### Warning
 Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. Missions can theoretically support every single warning. Indexes are as follows [WARNING: I don't know if this is mapped correctly]:\
@@ -82,5 +86,9 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 9 = ,
 10 = 
 
+`Warning:6`
+
 ### Hazard
 Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes whole number hazard levels.
+
+`Hazard:0`
