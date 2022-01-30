@@ -64,7 +64,6 @@ The `True` and `False` commands are synthetically the same and only differ logic
 
 Since each command is checked individually you can split a "Then" command across multiple lines for readability or organization.
 ```
-condition and True
 True Will_Run_1st Will_Run_2nd
 True Will_Run_3rd
 False Wont_Run_1st
