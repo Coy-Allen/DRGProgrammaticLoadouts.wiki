@@ -10,12 +10,13 @@ the simplest Prog Structure is 3 characters long and only includes the header:
 ```
 
 ### Comments
-Comments are denoted only on newlines and cannot be put with other commands. It is denoted by a hash or double forward slashes. Multiline comments do not exist.
+Comments are denoted only on newlines and cannot be put with other commands. It is denoted by a hash or double forward slashes followed by a space. Multiline comments do not exist.
 
 Only the first and second comments are valid:
 ```
 # valid
 // valid too
+//invalid without space
 1:3 // invalid
 /* 
   block comments are invalid
