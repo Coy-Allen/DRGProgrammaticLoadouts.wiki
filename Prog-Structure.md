@@ -1,4 +1,4 @@
-The Prog structure is defined as the whole text input field. It is split into statements, commands, and arguments. Some commands are context sensitive and change depending on what the _**next**_ commands are.
+The Prog structure is defined as the whole text input field. It is split into statements, commands, arguments, and parts. Some commands are context sensitive and change depending on what the _**next**_ commands are.
 
 ## Version and Character Check Header
 Every Prog Structure should have a version and character number as the first line of the file. This makes sure that old Prog Structures don't get interpreted with new rulesets if they ever become incompatible. The character check is just a simple count of how many characters are in The Prog Structure _**including the header and comments**_. The version and header are separated by a colon.
@@ -39,7 +39,7 @@ Condition ...
 False ...
 ```
 ## Condition Command
-The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand`. Short-circuit evaluation is not implemented so all arguments are checked.
+The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand`. Short-circuit evaluation is not implemented so all arguments are checked. Condition checks can be prefixed with an exclamation point to NOT the check before Boolean operator evaluation.
 
 The condition command is context sensitive. The first condition command will behave differently if it is not the only condition command in a statement. If only one condition command is present in a Statement it behaves as described, otherwise the first condition also treats the results of the other conditions as arguments. The context sensitive version of the command does not need any arguments beyond the actual Boolean condition.
 
@@ -70,3 +70,6 @@ False Wont_Run_1st
 True Will_Run_4th
 False Wont_Run_2nd
 ```
+
+## Arguments and Parts
+Arguments change slightly depending on the context of
