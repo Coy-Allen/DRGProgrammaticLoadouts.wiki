@@ -4,7 +4,7 @@ DRGLib is required for the mod to load.
 This wiki has all the information needed for new users on how to use this mod and for users wanting to make their own Prog Script. It will also hopefully be used by GhostShip and interested modders to help understand the mod's internals.
 
 ### new users
-The settings page () will tell you how to activate the mod and the errors page () will tell you what the scary DRGLib log errors mean.
+The settings page () will tell you how to activate the mod and the errors page () will tell you what that scary red DRGLib log entry means.
 
 ### scripting
 The overview of how Prog Scripts work should be read first ([Prog Syntax and Structure](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Prog-Syntax-and-Structure)). Then read both the Condition argument list ([Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments)) and Then argument list ([Then Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Then-Arguments))
