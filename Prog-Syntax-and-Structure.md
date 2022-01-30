@@ -21,7 +21,7 @@ Only the first and second comments are valid:
 /* 
   block comments are invalid
 */
-condition and True // invalid
+Condition and True // invalid
 ```
 
 ## Statements
