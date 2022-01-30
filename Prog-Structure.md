@@ -72,4 +72,12 @@ False Wont_Run_2nd
 ```
 
 ## Arguments and Parts
-Arguments change slightly depending on the context of
+Arguments are sometimes separated into parts, One is referred as the argument and the rest are referred as it's parts `argument:part1:part2`. the argument might also be called the "0th part" or "part 0".
+
+Some arguments refer to an in game item or upgrade. This results in 1 to 3 parts of just numbers formatted like so `XXX:0:2:1`. These refer to the item index, upgrade tier, and upgrade index respectively. These indexes are zero based. The shorthand for arguments that use this type of format is `X:X:X` for arguments that require all three parts and `x(:X:X)` for arguments that can use either 1 or 3 parts depending on if it is referencing the item itself or the upgrade on the item. This is not used to reference overclocks.
+
+```
+# see the arguments lists for more details on how to read the "Self" argument
+# references your driller's CRSPR Flamethrower's "Sticky Flame Duration" upgrade.
+Self:0:Primary:0:1:2
+```
