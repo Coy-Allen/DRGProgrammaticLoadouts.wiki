@@ -1,5 +1,4 @@
 Welcome to the DRGProgrammaticLoadouts wiki!
-DRGLib is required for the mod to load.
 
 This wiki has all the information needed for new users on how to use this mod and for users wanting to make their own Prog Script. It will also hopefully be used by GhostShip and interested modders to help understand the mod's internals.
 
