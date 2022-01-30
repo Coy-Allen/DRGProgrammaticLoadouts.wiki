@@ -39,7 +39,7 @@ Condition ...
 False ...
 ```
 ## Condition Command
-The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Checks](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Checks/))
+The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/))
 The Condition command is context sensitive. The first condition command will behave differently if it is not the only Condition command in a statement. 
 
 
