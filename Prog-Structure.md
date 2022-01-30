@@ -1,4 +1,3 @@
-# The Prog Structure
 The Prog structure is defined as the whole text input field. It is split into statements, commands, and arguments. Some commands are context sensitive and change depending on what the previous commands where.
 
 ## Version and Character Check Header
