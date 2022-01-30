@@ -1,4 +1,4 @@
-Welcome to the DRGProgrammaticLoadouts wiki!
+Welcome to the DRG Programmatic Loadouts Mod wiki!
 
 This wiki has all the information needed for new users on how to use this mod and for users wanting to make their own Prog Script. It will also hopefully be used by GhostShip and interested modders to help understand the mod's internals.
 
