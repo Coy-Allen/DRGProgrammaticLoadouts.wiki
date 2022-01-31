@@ -39,7 +39,7 @@ Condition ...
 False ...
 ```
 ## Condition Command
-The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand`. Short-circuit evaluation is not implemented so all arguments are checked. Condition checks can be prefixed with an exclamation point to NOT the check before Boolean operator evaluation.
+The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand` `nxor`. Short-circuit evaluation is not implemented so all arguments are checked. Condition checks can be prefixed with an exclamation point to NOT the check before Boolean operator evaluation.
 
 The condition command is context sensitive. The first condition command will behave differently if it is not the only condition command in a statement. If only one condition command is present in a Statement it behaves as described, otherwise the first condition also treats the results of the other conditions as arguments. The context sensitive version of the command does not need any arguments beyond the actual Boolean condition.
 
