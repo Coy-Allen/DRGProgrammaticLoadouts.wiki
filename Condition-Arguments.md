@@ -20,7 +20,7 @@ Takes an integer between 0 and 2 as its first part. Returns true if the given in
 `Structure:0`
 
 ### Biome
-Takes an integer between 0 and 11 as its first part. Returns true if the given integer is equal to the missions biomes index. DRG's Unused/Impossible indexes are shown. Indexes are as follows [WARNING: I don't know if this is mapped correctly]:\
+Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the missions biomes index. Indexes are as follows:\
 0 = Crystalline Caverns,
 1 = Fungus Bogs,
 2 = Glacial Strata,
@@ -31,8 +31,7 @@ Takes an integer between 0 and 11 as its first part. Returns true if the given i
 7 = Sandblasted Corridors,
 8 = Caustic Mire,
 9 = Azure Weald,
-10 = Hollow Bough,
-11 = Space Rig
+10 = Hollow Bough
 
 `Biome:8`
 
