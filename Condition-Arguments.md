@@ -59,31 +59,31 @@ Secondary Objective Indexes:\
 `Objective1:1` `Objective2:4`
 
 ### Anomaly
-Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows [WARNING: I don't know if this is mapped correctly]:\
-0 = ,
-1 = ,
-2 = ,
-3 = ,
-4 = ,
-5 = ,
-6 = ,
-7 = 
+Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows:\
+0 = Gold Rush,
+1 = Low Gravity,
+2 = Mineral Mania,
+3 = Golden Bugs,
+4 = Rich Atmosphere,
+5 = Critical Weakness,
+6 = Double XP,
+7 = Volatile Guts
 
 `Anomaly:3`
 
 ### Warning
-Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. Missions can theoretically support every single warning. Indexes are as follows [WARNING: I don't know if this is mapped correctly]:\
-0 = ,
-1 = ,
-2 = ,
-3 = ,
-4 = ,
-5 = ,
-6 = ,
-7 = ,
-8 = ,
-9 = ,
-10 = 
+Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. Missions can theoretically support every single warning. Indexes are as follows:\
+0 = Exploder Infestation,
+1 = Shield Disruption,
+2 = Mactera Plague,
+3 = Cave Leech Cluster,
+4 = Parasites,
+5 = Regenerative Bugs,
+6 = Low Oxygen,
+7 = Lethal Enemies,
+8 = Haunted Cave,
+9 = Elite Threat,
+10 = Swarmageddon
 
 `Warning:6`
 
