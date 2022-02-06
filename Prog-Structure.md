@@ -3,7 +3,7 @@ The Prog structure is defined as the whole text input field. It is split into st
 ## Version and Character Check Header
 Every Prog Structure should have a version and character number as the first line of the file. This makes sure that old Prog Structures don't get interpreted with new rulesets if they ever become incompatible. The character check is just a simple count of how many characters are in The Prog Structure _**including the header and comments**_. The version and header are separated by a space.
 
-the simplest Prog Structure is 3 characters long and only includes the header:
+the simplest non zero length Prog Structure is 3 characters long and only includes the header:
 ```
 1 3
 ```
