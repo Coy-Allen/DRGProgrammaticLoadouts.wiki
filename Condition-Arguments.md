@@ -88,6 +88,6 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 `Warning:6`
 
 ### Hazard
-Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes whole number hazard levels.
+Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes base game whole number hazard levels.
 
 `Hazard:0`
