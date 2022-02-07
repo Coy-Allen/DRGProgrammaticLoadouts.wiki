@@ -12,7 +12,7 @@ Takes an integer between 0 and 2 as its first part. Returns true if the given in
 `Complexity:0` `Duration:2`
 
 ### Structure
-Takes an integer between 0 and 2 as its first part. Returns true if the given integer current mission's structure. DRG returns "Single Mission" when no mission is selected. This is an Enum in DRG so the mapping is as follows:\
+Takes an integer between 0 and 2 as its first part. Returns true if the given integer is the current mission's structure. Indexes are as follows:\
 0 = Single Mission,
 1 = Deep Dive,
 2 = Elite Deep Dive.
