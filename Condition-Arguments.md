@@ -96,15 +96,15 @@ Takes an integer between 0 and 4 as its first part. Returns true if the given in
 `Hazard:0`
 
 ## Self
-The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed
+The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. (for example 
 
 ```
+# perk check (driller: Active Perk Slot: Field Medic)
+self:Active_Perk:Field_Medic
 # class check (driller)
 self:0
 # perk slot check (driller: Active Perk Slot)
 self:0:Active_Slot
-# perk check (driller: Active Perk Slot: Field Medic)
-self:0:Active_Slot:Field Medic
 # item check (driller: primary weapon: CRSPR Flamethrower)
 self:0:Inventory:0:0
 # overclock check (driller: primary weapon: CRSPR Flamethrower: Overclock)
@@ -117,9 +117,9 @@ self:0:Inventory:0:0:0
 self:0:Inventory:0:0:0:0
 ```
 
+### Perk Check
 ### Class Check
 ### Perk Slot Check
-### Perk Check
 ### Item Check
 ### Overclock Check
 ### Overclock Upgrade Check
