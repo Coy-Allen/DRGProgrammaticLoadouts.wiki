@@ -6,6 +6,9 @@ The simplest argument. will always return true. Useful for manually enabling or 
 
 `True` `!True`
 
+## Mission Related Arguments
+These arguments are simple and only contain 2 parts. The first determines what is checked and the second determines what you check against. As of writing there is no way to check if a mission is selected or not.
+
 ### Complexity and Duration
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer plus one equals the current mission's complexity/duration.
 
@@ -91,3 +94,29 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes base game whole number hazard levels.
 
 `Hazard:0`
+
+## Self
+The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed
+
+```
+# class check (driller)
+self:0
+# item check (driller: primary weapon: CRSPR Flamethrower)
+self:0:0:0
+# overclock check (driller: primary weapon: CRSPR Flamethrower: Overclock)
+self:0:0:0:overclock
+# overclock upgrade check (driller: primary weapon: CRSPR Flamethrower: Overclock: Lighter Tanks)
+self:0:0:0:overclock:Lighter_Tanks
+# upgrade tier check (driller: primary weapon: CRSPR Flamethrower: tier 1)
+self:0:0:0:0
+# upgrade check (driller: primary weapon: CRSPR Flamethrower: tier 1: High Capacity Tanks)
+self:0:0:0:0:0
+```
+
+
+### Class Check
+### Item Check
+### Overclock Check
+### Overclock Upgrade Check
+### Upgrade Tier Check
+### Upgrade Check
