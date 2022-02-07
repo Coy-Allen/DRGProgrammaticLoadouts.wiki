@@ -7,12 +7,12 @@ The simplest argument. will always return true. Useful for manually enabling or 
 `True` `!True`
 
 ## Mission Related Arguments
-These arguments are simple and only contain 2 parts. The first determines what is checked and the second determines what you check against. As of writing there is no way to check if a mission is selected or not.
+These arguments are simple and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no way to check if a mission is selected or not.
 
 ### Complexity and Duration
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer plus one equals the current mission's complexity/duration.
 
-`Complexity:0` `Duration:2`
+`Mission:Complexity:0` `Mission:Duration:2`
 
 ### Structure
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer is the current mission's structure. Indexes are as follows:\
@@ -20,7 +20,7 @@ Takes an integer between 0 and 2 as its first part. Returns true if the given in
 1 = Deep Dive,
 2 = Elite Deep Dive.
 
-`Structure:0`
+`Mission:Structure:0`
 
 ### Biome
 Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the missions biomes index. Indexes are as follows:\
@@ -36,7 +36,7 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 9 = Azure Weald,
 10 = Hollow Bough
 
-`Biome:8`
+`Mission:Biome:8`
 
 ### Objective1 and Objective2
 The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Both arguments have different objective index mappings.\
@@ -59,7 +59,7 @@ Secondary Objective Indexes:\
 6 = Gunk Seed,
 7 = Hollomite
 
-`Objective1:1` `Objective2:4`
+`Mission:Objective1:1` `Mission:Objective2:4`
 
 ### Anomaly
 Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows:\
@@ -72,10 +72,10 @@ Takes an integer between 0 and 7 as its first part. Returns true if the given in
 6 = Double XP,
 7 = Volatile Guts
 
-`Anomaly:3`
+`Mission:Anomaly:3`
 
 ### Warning
-Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. Missions can theoretically support every single warning. Indexes are as follows:\
+Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. DRG's generated mission object can theoretically support every single warning at once. Indexes are as follows:\
 0 = Exploder Infestation,
 1 = Shield Disruption,
 2 = Mactera Plague,
@@ -88,12 +88,12 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 9 = Elite Threat,
 10 = Swarmageddon
 
-`Warning:6`
+`Mission:Warning:6`
 
 ### Hazard
 Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes base game whole number hazard levels.
 
-`Hazard:0`
+`Mission:Hazard:0`
 
 ## Self
 The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. For example if your not driller then trying to check the drillers perk slots will always fail.
