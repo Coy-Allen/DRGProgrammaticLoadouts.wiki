@@ -101,20 +101,25 @@ The self argument is complex. It can have multiple different part lengths depend
 ```
 # class check (driller)
 self:0
+# perk slot check (driller: Active Perk Slot)
+self:0:Active_Slot
+# perk check (driller: Active Perk Slot: Field Medic)
+self:0:Active_Slot:Field Medic
 # item check (driller: primary weapon: CRSPR Flamethrower)
-self:0:0:0
+self:0:Inventory:0:0
 # overclock check (driller: primary weapon: CRSPR Flamethrower: Overclock)
-self:0:0:0:overclock
+self:0:Inventory:0:0:overclock
 # overclock upgrade check (driller: primary weapon: CRSPR Flamethrower: Overclock: Lighter Tanks)
-self:0:0:0:overclock:Lighter_Tanks
+self:0:Inventory:0:0:overclock:Lighter_Tanks
 # upgrade tier check (driller: primary weapon: CRSPR Flamethrower: tier 1)
-self:0:0:0:0
+self:0:Inventory:0:0:0
 # upgrade check (driller: primary weapon: CRSPR Flamethrower: tier 1: High Capacity Tanks)
-self:0:0:0:0:0
+self:0:Inventory:0:0:0:0
 ```
 
-
 ### Class Check
+### Perk Slot Check
+### Perk Check
 ### Item Check
 ### Overclock Check
 ### Overclock Upgrade Check
