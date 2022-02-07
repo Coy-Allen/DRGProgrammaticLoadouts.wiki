@@ -112,7 +112,7 @@ Self
 
 ```
 # perk check (driller: Active Perk Slot: Field Medic)
-self:ActivePerks:Field_Medic
+self:Active_Perks:Field_Medic
 # class check (driller)
 self:class:0
 # perk slot check (driller: Active Perk Slot: 1 slot)
