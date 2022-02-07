@@ -96,25 +96,37 @@ Takes an integer between 0 and 4 as its first part. Returns true if the given in
 `Hazard:0`
 
 ## Self
-The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. (for example 
+The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. For example if your not driller then trying to check the drillers perk slots will always fail.
+
+```
+Self
+	XXPerks:$
+	Class:#
+		XXSlots:#
+		Inventory:#:#
+			Overclock
+				$
+			Upgrade:#
+				#
+```
 
 ```
 # perk check (driller: Active Perk Slot: Field Medic)
-self:Active_Perk:Field_Medic
+self:ActivePerks:Field_Medic
 # class check (driller)
-self:0
-# perk slot check (driller: Active Perk Slot)
-self:0:Active_Slot
+self:class:0
+# perk slot check (driller: Active Perk Slot: 1 slot)
+self:class:0:ActiveSlots:0
 # item check (driller: primary weapon: CRSPR Flamethrower)
-self:0:Inventory:0:0
+self:class:0:Inventory:0:0
 # overclock check (driller: primary weapon: CRSPR Flamethrower: Overclock)
-self:0:Inventory:0:0:overclock
+self:class:0:Inventory:0:0:overclock
 # overclock upgrade check (driller: primary weapon: CRSPR Flamethrower: Overclock: Lighter Tanks)
-self:0:Inventory:0:0:overclock:Lighter_Tanks
+self:class:0:Inventory:0:0:overclock:Lighter_Tanks
 # upgrade tier check (driller: primary weapon: CRSPR Flamethrower: tier 1)
-self:0:Inventory:0:0:0
+self:class:0:Inventory:0:0:0
 # upgrade check (driller: primary weapon: CRSPR Flamethrower: tier 1: High Capacity Tanks)
-self:0:Inventory:0:0:0:0
+self:class:0:Inventory:0:0:0:0
 ```
 
 ### Perk Check
