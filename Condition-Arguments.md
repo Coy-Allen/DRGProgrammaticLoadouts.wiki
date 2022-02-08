@@ -7,7 +7,7 @@ The simplest argument. will always return true. Useful for manually enabling or 
 `True` `!True`
 
 ## Mission Related Arguments
-These arguments are simple and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no way to check if a mission is selected or not.
+These arguments are simple and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no argument to check if a mission is selected or not. Check `Objective1` for a workaround.
 
 ### Complexity and Duration
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer plus one equals the current mission's complexity/duration.
@@ -39,8 +39,9 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 `Mission:Biome:8`
 
 ### Objective1 and Objective2
-The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Both arguments have different objective index mappings.\
+The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Objective1 can be used to check if a mission is selected. It will return true if the mission has no objective (Since no mission is selected it will have no objective). Both arguments have different objective index mappings.\
 Primary Objective Indexes:\
+-1 = No Objective
 0 = Mining Expedition,
 1 = Egg Hunt,
 2 = On-site Refining,
