@@ -96,7 +96,7 @@ Takes an integer between 0 and 4 as its first part. Returns true if the given in
 
 `Mission:Hazard:0`
 
-## Self
+## Self [WIP]
 The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. For example if your not driller then trying to check the drillers perk slots will always fail.
 
 ```
