@@ -72,7 +72,7 @@ False Wont_Run_2nd
 ```
 
 ## Arguments and Parts
-Arguments are sometimes separated into parts, One is referred as the argument and the rest are referred as it's parts `argument:part1:part2`. the argument might also be called the "0th part" or "part 0". Parts are usually integers but can be strings as well. These indexes are zero based and invalid indexes always return false.
+Arguments are separated into parts, One is referred as the argument and the rest are referred as it's parts `argument:part1:part2`. the argument might also be called the "0th part" or "part 0". Parts are usually integers but can be strings as well. These indexes are zero based and invalid indexes always return false.
 
 ```
 # see the arguments lists for more details on how to read the "Self" argument
