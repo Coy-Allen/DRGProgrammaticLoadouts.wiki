@@ -162,10 +162,37 @@ The class check works differently from all other self checks. Instead of checkin
 ### Perk Slot Check
 Returns true if the number of perks slots is greater than or equal to the provided integer. For example if you specify 2 passive perks it will return true if you have 2 or 3 unlocked passive perk slots. Specifying 0 slots should always return true as you unlock 1 of each slot by default.
 
-`Self:Class:Passive_Slots:3` `Self:Class:Active_Slots:2`
+`Self:Class:0:Passive_Slots:3` `Self:Class:0:Active_Slots:2`
 
 ### Item Check
+returns true if the given item category and index corresponds to an owned item. Most categories only hold one item. Returns false if the item or category doesn't exist or isn't owned. given in the format 'catagoryIndex:itemIndex'. Category indexes are as follows:\
+0 = Primary Weapon,
+1 = Secondary Weapon,
+2 = Traversal Tool,
+3 = Class Tool,
+4 = Grenade,
+5 = Flare,
+6 = Mining Tool,
+7 = Armor
+
+`Self:Class:0:Inventory:4:0` `Self:Class:0:Inventory:1:1`
+
 ### Overclock Check
+Returns true if the specified item has overclocking enabled (A purchased upgrade in all upgrade tiers). Note that this can still return true even if no dwarf has a promotion and/or no overclocks are forged.
+
+`self:class:0:Inventory:0:0:overclock
+
 ### Overclock Upgrade Check
+Returns true if the given overclock is owned. Note that due to the parent evaluation this will always return false if the Overclock check fails. Overclocks are as follows:
+
+WIP: I need to buy all the overclocks and dump their internal values. fun.
+
 ### Upgrade Tier Check
+Returns true if the specified upgrade tier is unlocked. Returns false if the index is out of bounds or not unlocked.
+
+`self:class:0:Inventory:0:0:upgrade:2`
+
 ### Upgrade Check
+Returns true if the given upgrade is currently owned or equipped. Returns false if the index is out of bounds or not owned.
+
+`self:class:0:Inventory:0:0:upgrade:4:1`
