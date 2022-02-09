@@ -180,7 +180,7 @@ returns true if the given item category and index corresponds to an owned item. 
 ### Overclock Check
 Returns true if the specified item has overclocking enabled (A purchased upgrade in all upgrade tiers). Note that this can still return true even if no dwarf has a promotion and/or no overclocks are forged.
 
-`self:class:0:Inventory:0:0:overclock
+`self:class:0:Inventory:0:0:overclock`
 
 ### Overclock Upgrade Check
 Returns true if the given overclock is owned. Note that due to the parent evaluation this will always return false if the Overclock check fails. Overclocks are as follows:
