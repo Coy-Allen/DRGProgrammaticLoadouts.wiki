@@ -2,7 +2,7 @@ Fun fact: Any argument that checks an integer with three states can cycle throug
 
 
 ### True
-The simplest argument. will always return true. Useful for manually enabling or disabling a section used for rarely used or joke statements. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
+A simple argument. will always return true. Useful for manually enabling or disabling a section used for rarely used or joke statements. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
 
 `True` `!True`
 
