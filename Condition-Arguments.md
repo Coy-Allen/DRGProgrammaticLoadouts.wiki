@@ -125,9 +125,9 @@ self:class:0:Inventory:0:0:overclock
 # overclock upgrade check (driller: primary weapon: CRSPR Flamethrower: Overclock: Lighter Tanks)
 self:class:0:Inventory:0:0:overclock:Lighter_Tanks
 # upgrade tier check (driller: primary weapon: CRSPR Flamethrower: tier 1)
-self:class:0:Inventory:0:0:0
+self:class:0:Inventory:0:0:upgrade:0
 # upgrade check (driller: primary weapon: CRSPR Flamethrower: tier 1: High Capacity Tanks)
-self:class:0:Inventory:0:0:0:0
+self:class:0:Inventory:0:0:upgrade:0:0
 ```
 
 ### Perk Check
