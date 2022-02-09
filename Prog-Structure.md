@@ -1,4 +1,4 @@
-The Prog structure is defined as the whole text input field. It is split into statements, commands, arguments, and parts. Some commands are context sensitive and change depending on what the _**next**_ commands are.
+The Prog structure is defined as the whole text input field. It is split into statements, commands, arguments, and parts. Some commands are context sensitive and change depending on what the _**next**_ commands are. No command, argument, or part is case sensitive.
 
 ## Header
 Every Prog Structure should have a version and character number as the first line of the file. The sections of the header are separated by a space. This is required for the script to run.
