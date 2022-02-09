@@ -39,7 +39,8 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 `Mission:Biome:8`
 
 ### Objective1 and Objective2
-The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Objective1 can be used to check if a mission is selected. It will return true if the mission has no objective (Since no mission is selected it will have no objective). Both arguments have different objective index mappings.\
+The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Objective1 can be used to check if a mission is selected. It will return true if the mission has no objective (Since no mission is selected it will have no objective). Both arguments have different objective index mappings.
+
 Primary Objective Indexes:\
 -1 = No Objective
 0 = Mining Expedition,
@@ -49,7 +50,8 @@ Primary Objective Indexes:\
 4 = Point Extraction,
 5 = Escort Duty,
 6 = Elimination,
-7 = Industrial Sabotage\
+7 = Industrial Sabotage
+
 Secondary Objective Indexes:\
 0 = Alien Fossil,
 1 = Apoca Bloom,
@@ -96,8 +98,8 @@ Takes an integer between 0 and 4 as its first part. Returns true if the given in
 
 `Mission:Hazard:0`
 
-## Self [WIP]
-The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. For example if your not driller then trying to check the drillers perk slots will always fail.
+## Self
+The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. For example if you're not driller but try to check the drillers perk slots the command will always fail.
 
 ```
 Self
@@ -113,7 +115,7 @@ Self
 
 ```
 # perk check (driller: Active Perk Slot: Field Medic)
-self:Active_Perks:Field_Medic
+self:Active_Perks:FieldMedic
 # class check (driller)
 self:class:0
 # perk slot check (driller: Active Perk Slot: 1 slot)
@@ -131,7 +133,27 @@ self:class:0:Inventory:0:0:upgrade:0:0
 ```
 
 ### Perk Check
+The two types of perk checks are `Active_Perks` and `Passive_Perks`. both return true if the given perk is unlocked. The 'New Passive Perk Slot' perk is not accessible here, use the 'Perk Slot' Check instead. The available internal perk names are listed below along with the human readable name:
+
+Active:\
+BeastMaster, Berzerker, Dash, FieldMedic, HeightenedSenses, HoverBoots, IronWill, DownedBomb, ShieldLink\
+Beast Master, Berzerker, Dash, Field Medic, Heightened Senses, Hover Boots, Iron Will, See You In Hell, Shield Link
+
+Passive:\
+BornReady, DeepPockets, TemperatureInsulation, FriendlyFire, BugThing, Resupplier, MarathonGuy, FlareThrower, RedSugarRocks, Thorns, StrongBack, Vampire, ExpertDepositor\
+Born Ready, Deep Pockets, Elemental Insulation, Friendly, It's a Bug Thing, Resupplier, Second Wind, Strong Arm, Sweet Tooth, Thorns, Unstoppable, Vampire, Veteran Depositor\
+
+`self:Active_Perks:ShieldLink` `self:Passive_Perks:TemperatureInsulation`
+
 ### Class Check
+The class check works differently from all other self checks. Instead of checking if a class is unlocked (they are all unlocked by default), it checks if you are currently the specified class. Since the mod can only act upon the currently selected class this check is here to disallow checking items or properties of a non-selected class. It is recommended to organize your statements by class and not have a statement act upon two different classes. Indexes are as follows:\
+0 = Driller,
+1 = Engineer,
+2 = Gunner,
+3 = Scout/Navigator
+
+`Self:Class:0`
+
 ### Perk Slot Check
 ### Item Check
 ### Overclock Check
