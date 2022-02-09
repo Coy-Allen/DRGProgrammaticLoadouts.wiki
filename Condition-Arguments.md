@@ -6,6 +6,11 @@ The simplest argument. will always return true. Useful for manually enabling or 
 
 `True` `!True`
 
+### VarInt
+A strange argument. VarInt references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and referencing this integer it is possible to have more complex control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones.
+
+`Varint:-5` `Varint:2000000000`
+
 ## Mission Related Arguments
 These arguments are simple and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no argument to check if a mission is selected or not. Check `Objective1` for a workaround.
 
