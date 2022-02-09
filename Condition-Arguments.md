@@ -155,6 +155,10 @@ The class check works differently from all other self checks. Instead of checkin
 `Self:Class:0`
 
 ### Perk Slot Check
+Returns true if the number of perks slots is greater than or equal to the provided integer. For example if you specify 2 passive perks it will return true if you have 2 or 3 unlocked passive perk slots. Specifying 0 slots should always return true as you unlock 1 of each slot by default.
+
+`Self:Class:Passive_Slots:3` `Self:Class:Active_Slots:2`
+
 ### Item Check
 ### Overclock Check
 ### Overclock Upgrade Check
