@@ -119,7 +119,7 @@ self:Active_Perks:FieldMedic
 # class check (driller)
 self:class:0
 # perk slot check (driller: Active Perk Slot: 1 slot)
-self:class:0:ActiveSlots:0
+self:class:0:Active_Slots:0
 # item check (driller: primary weapon: CRSPR Flamethrower)
 self:class:0:Inventory:0:0
 # overclock check (driller: primary weapon: CRSPR Flamethrower: Overclock)
