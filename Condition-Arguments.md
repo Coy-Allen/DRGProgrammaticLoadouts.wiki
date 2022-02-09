@@ -2,12 +2,12 @@ Fun fact: Any argument that checks an integer with three states can cycle throug
 
 
 ### True
-The simplest argument. will always return true. Useful for manually enabling or disabling a section used for rarely used or joke loadouts. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
+The simplest argument. will always return true. Useful for manually enabling or disabling a section used for rarely used or joke statements. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
 
 `True` `!True`
 
 ### VarInt
-A strange argument. VarInt references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and referencing this integer it is possible to have more complex control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones.
+A strange argument. VarInt references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value.
 
 `Varint:-5` `Varint:2000000000`
 
