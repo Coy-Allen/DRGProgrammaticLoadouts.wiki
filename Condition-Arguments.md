@@ -186,6 +186,38 @@ Returns true if the specified item has overclocking enabled (A purchased upgrade
 Returns true if the given overclock is owned. Note that due to the parent evaluation this will always return false if the Overclock check fails. Overclocks are as follows:
 
 WIP: I need to buy all the overclocks and dump their internal values. fun.
+<details>
+<summary>Overclocks</summary>
+
+Driller:<br>
+CRSPR Flamethrower: ?, ?, ?, ?, ?, ?<br>
+Cryo Cannon: ?, ?, ?, ?, ?, ?<br>
+Corrosive Sludge Pump: ?, ?, ?, ?, ?, ?<br>
+Subata 120: ?, ?, ?, ?, ?, ?<br>
+Experimental Plasma Charger: ?, ?, ?, ?, ?, ?
+
+Engineer:<br>
+"Warthog" Auto 210: ?, ?, ?, ?, ?<br>
+"Stubby" Voltaic SMG: ?, ?, ?, ?, ?, ?<br>
+LOK-1 Smart Rifle: ?, ?, ?, ?, ?, ?<br>
+Deepcore 40mm PGL: ?, ?, ?, ?, ?, ?<br>
+Breach Cutter: ?, ?, ?, ?, ?, ?, ?
+
+Gunner:<br>
+"Lead Storm" Powered Minigun: ?, ?, ?, ?, ?, ?, ?<br>
+"Thunderhead" Heavy Autocannon: ?, ?, ?, ?, ?, ?<br>
+"Hurricane" Guided Rocket System: ?, ?, ?, ?, ?, ?, ?<br>
+"Bulldog" Heavy Revolver: ?, ?, ?, ?, ?, ?<br>
+BRT7 Burst Fire Gun: ?, ?, ?, ?, ?, ?, ?
+
+Scout:<br>
+Deepcore GK2: ?, ?, ?, ?, ?, ?, ?<br>
+M1000 Classic: ?, ?, ?, ?, ?, ?<br>
+DRAK-25 Plasma Carbine: ?, ?, ?, ?, ?, ?, ?<br>
+Jury-Rigged Boomstick: ?, ?, ?, ?, ?, ?<br>
+Zhukov NUK17: ?, ?, ?, ?, ?
+
+</details>
 
 ### Upgrade Tier Check
 Returns true if the specified upgrade tier is unlocked. Returns false if the index is out of bounds or not unlocked.
