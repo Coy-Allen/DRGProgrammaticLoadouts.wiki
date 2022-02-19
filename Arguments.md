@@ -153,7 +153,7 @@ Returns true if the number of unlocked perks slots is greater than or equal to t
 
 `22:{character index}:{perk type}:{amount}` `22:0:0:3`
 
-### 23: Item Check [21]
+### 23: Item Set [21]
 Returns true if the given item category and index corresponds to an owned item. Most categories only hold one item. Returns false if the item or category doesn't exist or isn't owned. Category indexes are as follows:\
 0 = Primary Weapon,
 1 = Secondary Weapon,
@@ -171,7 +171,7 @@ Returns true if the specified item has overclocking enabled (A purchased upgrade
 
 `24:{character index}:{catagory index}:{item index}` `24:0:1:1`
 
-### 25: Overclock Upgrade Check [24]
+### 25: Overclock Upgrade Set [24]
 Returns true if the given overclock is owned. Note that due to the parent evaluation this will always return false if the Overclock check fails. Overclocks are as follows:
 
 WIP: I need to buy all the overclocks and dump their internal values for confirmation. fun. You can probably guess the missing internal values though.
@@ -215,7 +215,7 @@ Returns true if the specified upgrade tier is unlocked. Returns false if the ind
 
 `26:{character index}:{catagory index}:{item index}:{upgrade tier index}` `self:class:0:Inventory:0:0:upgrade:2`
 
-### 27: Upgrade Check [26]
+### 27: Upgrade Set [26]
 Returns true if the given upgrade is currently owned or equipped. Returns false if the index is out of bounds or not owned.
 
 `27:{character index}:{catagory index}:{item index}:{upgrade tier index}:{upgrade index}` `self:class:0:Inventory:0:0:upgrade:4:1`
