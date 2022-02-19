@@ -2,6 +2,9 @@ Arguments are the only way to interact with DRG. Some can only check the game's 
 
 Fun fact: Any Check with three states can cycle through all possible permutations of that value. This can be cleverly done with inverting the argument to give all possible combinations of 1 or 2 types, with the true argument giving the last 2 combinations. This trick works on the complexity, duration, and structure arguments.
 
+## Basic Arguments
+These arguments are all internal and don't interact with anything outside the mod.
+
 ### 00, 01: False/True Check
 Will always return either true or false respecting the NOT operand (!0 == 1). Useful for manually enabling or disabling a rarely used or joke statement. Note that malformed argument IDs default to 0.
 
@@ -15,7 +18,7 @@ This references a signed integer in the mod. This integer is set to 0 when the P
 ### 03-9: Reserved Range
 These indexes are reserved for future use.
 
-## Mission Related Arguments
+## Mission Arguments
 These arguments are all Checks and start with 1. As of writing there is no dedicated argument to check if a mission is selected or not. Use the first objective for a workaround.
 
 ### 10, 11: Mission Complexity/Duration Check
@@ -112,7 +115,7 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 This index is reserved for future use.
 
 
-## Self
+## Self Arguments
 The self arguments are a group of arguments targeting the player character. They can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each is doing and their parents. Most self arguments have a parent ID and its listed in square brackets. An argument will fail if a parent ID's argument would have failed. For example if you're not driller but try to set the drillers perk slots the argument will always fail.
 
 ```
