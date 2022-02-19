@@ -45,7 +45,7 @@ Condition ...
 False ...
 ```
 ## Condition Command
-The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand` `nxor`. Short-circuit evaluation is not implemented so all arguments are checked. Condition checks can be prefixed with an exclamation point to NOT the check before Boolean operator evaluation.
+The condition command takes a list of arguments. The first argument being a Boolean condition and the rest are checked (see [Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Arguments/)) and applied through the Boolean operator. Available conditions are `and` `or` `xor` `nor` `nand` `nxor`. Short-circuit evaluation is not implemented so all arguments are checked. Condition checks can be prefixed with an exclamation point to NOT the check before Boolean operator evaluation.
 
 The condition command is context sensitive. The first condition command will behave differently if it is not the only condition command in a statement. If only one condition command is present in a Statement it behaves as described, otherwise the first condition also treats the results of the other conditions as arguments. The context sensitive version of the command does not need any arguments beyond the actual Boolean condition.
 
@@ -53,7 +53,7 @@ A condition with no test cases is only valid if it is in a context sensitive sta
 A condition with one test case will always return the test case as is and ignore the Boolean operator.\
 A condition with more than one test case will chain together the Boolean operator with each test one after another.
 
-This context sensitivity allows for 1 deep nested conditions. Reminder that A can be removed here and this will still be valid.
+This context sensitivity allows for 1 deep nested conditions. Reminder that 'A' can be removed here and this will still be valid.
 ```
 Condition xor A
 Condition nand B C D
@@ -66,7 +66,7 @@ would be the same as this pseudo code.
 ```
 
 ## True and False / "Then" Commands
-The `True` and `False` commands are synthetically the same and only differ logically. Once all conditions are processed the final Boolean determines which "Then" command is ran. It goes down the statement line by line and skipping any commands that are not the correct Boolean. For the commands that are ran, it will run each argument from left to right (see [Then Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Then-Arguments/)).
+The `True` and `False` commands are synthetically the same and only differ logically. Once all conditions are processed the resulting Boolean determines which "Then" command is ran. It goes down the statement line by line and skipping any commands that are not the correct Boolean. For the commands that are ran, it will run each set argument from left to right (see [Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Arguments/)).
 
 Since each command is checked individually you can split a "Then" command across multiple lines for readability or organization.
 ```
@@ -78,10 +78,10 @@ False Wont_Run_2nd
 ```
 
 ## Arguments and Parts
-Arguments are separated into parts, One is referred as the argument and the rest are referred as it's parts `argument:part1:part2`. the argument might also be called the "0th part" or "part 0". Parts are usually integers but can be strings as well. These indexes are zero based and invalid indexes always return false.
+Arguments are separated into parts, One is referred as the argument and the rest are referred as it's parts `argument:part1:part2`. the argument might also be called the "0th part" or "part 0". Parts are usually integers but can be strings as well. These indexes are almost always zero based and invalid indexes always return false ignoring the NOT operator.
 
 ```
-# see the arguments lists for more details on how to read the "Self" argument
+# see the arguments lists for more details on arguments
 # references your driller's CRSPR Flamethrower's "Sticky Flame Duration" upgrade.
 27:0:0:0:1:2
 ```
