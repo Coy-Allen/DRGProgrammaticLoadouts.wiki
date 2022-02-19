@@ -26,7 +26,7 @@ Only the first and second comments are valid:
 /* 
   block comments are invalid
 */
-Condition and True // invalid
+Condition and 1 // invalid
 ```
 
 ## Statements
@@ -83,5 +83,5 @@ Arguments are separated into parts, One is referred as the argument and the rest
 ```
 # see the arguments lists for more details on how to read the "Self" argument
 # references your driller's CRSPR Flamethrower's "Sticky Flame Duration" upgrade.
-Self:0:0:0:1:2
+27:0:0:0:1:2
 ```
