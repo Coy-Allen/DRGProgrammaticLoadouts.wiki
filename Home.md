@@ -9,4 +9,4 @@ This mod allows users to programmatically change their loadout based on the curr
 The settings page ([Settings](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Settings)) will tell you how to activate the mod and the logs page ([Logs](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Logs)) will tell you what that scary red DRGLib log entry means.
 
 ## Scripting
-The overview of how Prog Scripts work should be read first ([Prog Structure](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Prog-Structure)). Then read both the Condition argument list ([Condition Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Condition-Arguments)) and Then argument list ([Then Arguments](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Then-Arguments))
+The overview of how Prog Scripts work should be read first ([Prog Structure](https://github.com/Coy-Allen/DRGProgrammaticLoadouts/wiki/Prog-Structure)). Then read the argument list ([Arguments](Arguments)).
