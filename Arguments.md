@@ -122,8 +122,8 @@ The self arguments are a group of arguments targeting the player character. They
 	23
 		24
 			25
-		Upgrade:#
-			#
+		26
+			27
 ```
 
 ### 20: Unlocked Perk Check
