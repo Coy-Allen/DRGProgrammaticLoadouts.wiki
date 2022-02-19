@@ -1,35 +1,37 @@
 Arguments are the only way to interact with DRG. Some can only check the game's state while others can also modify the state, such as changing your loadout. These are called "Checks" and "Sets", all Sets can be used as a Check and Sets will automatically Check themselves before running. This is done to prevent Sets from doing something that you shouldn't be able to do.
 
-Fun fact: Any Check with three states can cycle through all possible permutations of that value. This can be cleverly done with inverting the argument to give all possible combinations of 1 or 2 types, with the `True` argument giving the last 2 combinations. This trick works on the `Complexity`, `Duration`, and `Structure` arguments.
+Fun fact: Any Check with three states can cycle through all possible permutations of that value. This can be cleverly done with inverting the argument to give all possible combinations of 1 or 2 types, with the true argument giving the last 2 combinations. This trick works on the complexity, duration, and structure arguments.
 
+### 00, 01: False/True Check
+Will always return either true or false respecting the NOT operand (!0 == 1). Useful for manually enabling or disabling a rarely used or joke statement. Note that malformed argument IDs default to 00.
 
-### True
-A simple check argument. will always return true. Useful for manually enabling or disabling a rarely used or joke statement. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
+`0` `1`
 
-`True` `!True`
+### 02: Modifiable Integer Variable Set
+This references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex inter-statement control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value. This is the only Set argument that doesn't check itself before running.
 
-### VarInt
-A strange Set argument. VarInt references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value.
+`2:-5` `2:2000000000`
 
-`Varint:-5` `Varint:2000000000`
+### 03-9: Reserved Range
+These indexes are reserved for future use.
 
 ## Mission Related Arguments
-These arguments are all Checks and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no dedicated argument to check if a mission is selected or not. Use `Objective1` for a workaround.
+These arguments are all Checks and start with 1. As of writing there is no dedicated argument to check if a mission is selected or not. Use the first objective for a workaround.
 
-### Complexity and Duration
+### 10, 11: Mission Complexity/Duration Check
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer plus one equals the current mission's complexity/duration.
 
-`Mission:Complexity:0` `Mission:Duration:2`
+`10:0` `11:2`
 
-### Structure
+### 12: Mission Structure Check
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer is the current mission's structure. Indexes are as follows:\
 0 = Single Mission,
 1 = Deep Dive,
 2 = Elite Deep Dive.
 
-`Mission:Structure:0`
+`12:0`
 
-### Biome
+### 13: Mission Biome Check
 Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the missions biomes index. Indexes are as follows:\
 0 = Crystalline Caverns,
 1 = Fungus Bogs,
@@ -43,9 +45,9 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 9 = Azure Weald,
 10 = Hollow Bough
 
-`Mission:Biome:8`
+`13:8`
 
-### Objective1 and Objective2
+### 14, 15: Mission's Primary/Secondary Objectives Check
 The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Objective1 can be used to check if a mission is selected. It will return true if the mission is not in the mod's hard coded objective list (Since "no mission" can't be in the list).
 
 Primary Objective Indexes:\
@@ -70,9 +72,9 @@ Secondary Objective Indexes:\
 6 = Gunk Seed,
 7 = Hollomite
 
-`Mission:Objective1:-1` `Mission:Objective2:4`
+`14:-1` `15:4`
 
-### Anomaly
+### 16: Mission Anomaly Check
 Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows:\
 0 = Gold Rush,
 1 = Low Gravity,
@@ -83,9 +85,9 @@ Takes an integer between 0 and 7 as its first part. Returns true if the given in
 6 = Double XP,
 7 = Volatile Guts
 
-`Mission:Anomaly:3`
+`16:3`
 
-### Warning
+### 17: Mission Warning Check
 Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. DRG's generated mission object can theoretically support every single warning at once. Indexes are as follows:\
 0 = Exploder Infestation,
 1 = Shield Disruption,
@@ -99,49 +101,33 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 9 = Elite Threat,
 10 = Swarmageddon
 
-`Mission:Warning:6`
+`17:6`
 
-### Hazard
+### 18: Mission Hazard Check
 Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes base game whole number hazard levels.
 
-`Mission:Hazard:0`
+`18:0`
+
+### 19: Reserved
+This index is reserved for future use.
+
 
 ## Self
-The self argument is a complex Set argument. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each is doing. An argument will fail if a parent argument would have failed. For example if you're not driller but try to set the drillers perk slots the argument will always fail.
+The self arguments are a group of arguments targeting the player character. They can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each is doing and their parents. Most self arguments have a parent ID and its listed in square brackets. An argument will fail if a parent ID's argument would have failed. For example if you're not driller but try to set the drillers perk slots the argument will always fail.
 
 ```
-Self
-	XXPerks:$
-	Class:#
-		XXSlots:#
-		Inventory:#:#
-			Overclock
-				$
-			Upgrade:#
-				#
+20
+21
+	22
+	23
+		24
+			25
+		Upgrade:#
+			#
 ```
 
-```
-# perk check (driller: Active Perk Slot: Field Medic)
-self:Active_Perks:FieldMedic
-# class check (driller)
-self:class:0
-# perk slot check (driller: Active Perk Slot: 1 slot)
-self:class:0:Active_Slots:0
-# item check (driller: primary weapon: CRSPR Flamethrower)
-self:class:0:Inventory:0:0
-# overclock check (driller: primary weapon: CRSPR Flamethrower: Overclock)
-self:class:0:Inventory:0:0:overclock
-# overclock upgrade check (driller: primary weapon: CRSPR Flamethrower: Overclock: Lighter Tanks)
-self:class:0:Inventory:0:0:overclock:Lighter_Tanks
-# upgrade tier check (driller: primary weapon: CRSPR Flamethrower: tier 1)
-self:class:0:Inventory:0:0:upgrade:0
-# upgrade check (driller: primary weapon: CRSPR Flamethrower: tier 1: High Capacity Tanks)
-self:class:0:Inventory:0:0:upgrade:0:0
-```
-
-### Perk Check
-The two types of perk checks are `Active_Perks` and `Passive_Perks`. both return true if the given perk is unlocked. The 'New Passive Perk Slot' perk is not accessible here, use the 'Perk Slot' Check instead. The available internal perk names are listed below along with the human readable name:
+### 20: Unlocked Perk Check
+Returns true if the given perk is unlocked. The first part switches between the Active (0) and Passive (1) perks. The second part takes a string instead of an integer. The 'New Passive Perk Slot' perk is not accessible here, use the unlocked perk slots Check instead. The available internal perk names are listed below along with the human readable name:
 
 Active:\
 BeastMaster, Berzerker, Dash, FieldMedic, HeightenedSenses, HoverBoots, IronWill, DownedBomb, ShieldLink\
@@ -151,24 +137,24 @@ Passive:\
 BornReady, DeepPockets, TemperatureInsulation, FriendlyFire, BugThing, Resupplier, MarathonGuy, FlareThrower, RedSugarRocks, Thorns, StrongBack, Vampire, ExpertDepositor\
 Born Ready, Deep Pockets, Elemental Insulation, Friendly, It's a Bug Thing, Resupplier, Second Wind, Strong Arm, Sweet Tooth, Thorns, Unstoppable, Vampire, Veteran Depositor\
 
-`self:Active_Perks:ShieldLink` `self:Passive_Perks:TemperatureInsulation`
+`20:{perk type}:{amount}` `20:0:ShieldLink` `20:1:TemperatureInsulation`
 
-### Class Check
-The class check works differently from all other self checks. Instead of checking if a class is unlocked (they are all unlocked by default), it checks if you are currently the specified class. Since the mod can only act upon the currently selected class this check is here to disallow checking items or properties of a non-selected class. It is recommended to organize your statements by class and not have a statement act upon two different classes. Indexes are as follows:\
+### 21: Current Character Check
+The character check works differently from all other self checks. Instead of checking if a character is unlocked (they are all unlocked by default), it checks if you are currently the specified character. Since the mod can only act upon the currently selected character this check is here to disallow checking items or properties of a non-selected character. It is required to organize your statements by character and as it is imposible to have a statement act upon two different characters. Indexes are as follows:\
 0 = Driller,
 1 = Engineer,
 2 = Gunner,
 3 = Scout/Navigator
 
-`Self:Class:0`
+`21:{character index}` `21:0`
 
-### Perk Slot Check
-Returns true if the number of perks slots is greater than or equal to the provided integer. For example if you specify 2 passive perks it will return true if you have 2 or 3 unlocked passive perk slots. Specifying 0 slots should always return true as you unlock 1 of each slot by default.
+### 22: Unlocked Perk Slot Check [21]
+Returns true if the number of unlocked perks slots is greater than or equal to the provided integer. For example if you specify 2 passive perks it will return true if you have 2 or 3 unlocked passive perk slots. Specifying 1 should always return true as you unlock 1 of each slot by default.
 
-`Self:Class:0:Passive_Slots:3` `Self:Class:0:Active_Slots:2`
+`22:{character index}:{perk type}:{amount}` `22:0:0:3`
 
-### Item Check
-returns true if the given item category and index corresponds to an owned item. Most categories only hold one item. Returns false if the item or category doesn't exist or isn't owned. given in the format 'catagoryIndex:itemIndex'. Category indexes are as follows:\
+### 23: Item Check [21]
+Returns true if the given item category and index corresponds to an owned item. Most categories only hold one item. Returns false if the item or category doesn't exist or isn't owned. Category indexes are as follows:\
 0 = Primary Weapon,
 1 = Secondary Weapon,
 2 = Traversal Tool,
@@ -178,17 +164,17 @@ returns true if the given item category and index corresponds to an owned item. 
 6 = Mining Tool,
 7 = Armor
 
-`Self:Class:0:Inventory:4:0` `Self:Class:0:Inventory:1:1`
+`23:{character index}:{catagory index}:{item index}` `23:0:4:0`
 
-### Overclock Check
-Returns true if the specified item has overclocking enabled (A purchased upgrade in all upgrade tiers). Note that this can still return true even if no dwarf has a promotion and/or no overclocks are forged.
+### 24: Overclocking Check [23]
+Returns true if the specified item has overclocking enabled (A purchased upgrade in all upgrade tiers). Note that this can still return true even if the dwarf has not promoted, no overclocks are forged, and the item doesn't even support overclocks.
 
-`self:class:0:Inventory:0:0:overclock`
+`24:{character index}:{catagory index}:{item index}` `24:0:1:1`
 
-### Overclock Upgrade Check
+### 25: Overclock Upgrade Check [24]
 Returns true if the given overclock is owned. Note that due to the parent evaluation this will always return false if the Overclock check fails. Overclocks are as follows:
 
-WIP: I need to buy all the overclocks and dump their internal values. fun.
+WIP: I need to buy all the overclocks and dump their internal values for confirmation. fun. You can probably guess the missing internal values though.
 <details>
 <summary>Overclocks</summary>
 
@@ -222,12 +208,14 @@ Zhukov NUK17: ?, ?, ?, ?, ?
 
 </details>
 
-### Upgrade Tier Check
+`25:{character index}:{catagory index}:{item index}:{overclock}` `25:0:1:1:Energy_Rerouting`
+
+### 26: Upgrade Tier Check [24]
 Returns true if the specified upgrade tier is unlocked. Returns false if the index is out of bounds or not unlocked.
 
-`self:class:0:Inventory:0:0:upgrade:2`
+`26:{character index}:{catagory index}:{item index}:{upgrade tier index}` `self:class:0:Inventory:0:0:upgrade:2`
 
-### Upgrade Check
+### 27: Upgrade Check [26]
 Returns true if the given upgrade is currently owned or equipped. Returns false if the index is out of bounds or not owned.
 
-`self:class:0:Inventory:0:0:upgrade:4:1`
+`27:{character index}:{catagory index}:{item index}:{upgrade tier index}:{upgrade index}` `self:class:0:Inventory:0:0:upgrade:4:1`
