@@ -210,7 +210,7 @@ Zhukov NUK17: ?, ?, ?, ?, ?
 
 `25:{character index}:{catagory index}:{item index}:{overclock}` `25:0:1:1:Energy_Rerouting`
 
-### 26: Upgrade Tier Check [24]
+### 26: Upgrade Tier Check [23]
 Returns true if the specified upgrade tier is unlocked. Returns false if the index is out of bounds or not unlocked.
 
 `26:{character index}:{catagory index}:{item index}:{upgrade tier index}` `self:class:0:Inventory:0:0:upgrade:2`
