@@ -1,18 +1,20 @@
-Fun fact: Any argument that checks an integer with three states can cycle through all possible permutations of that value. This can be cleverly done with inverting the argument to give all possible combinations of 1 or 2 types, with the `True` argument giving the last 2 combinations. This trick works on the `Complexity`, `Duration`, and `Structure` arguments.
+Arguments are the only way to interact with DRG. Some can only check the game's state while others can also modify the state, such as changing your loadout. These are called "Checks" and "Sets", all Sets can be used as a Check and Sets will automatically Check themselves before running. This is done to prevent Sets from doing something that you shouldn't be able to do.
+
+Fun fact: Any Check with three states can cycle through all possible permutations of that value. This can be cleverly done with inverting the argument to give all possible combinations of 1 or 2 types, with the `True` argument giving the last 2 combinations. This trick works on the `Complexity`, `Duration`, and `Structure` arguments.
 
 
 ### True
-A simple argument. will always return true. Useful for manually enabling or disabling a section used for rarely used or joke statements. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
+A simple check argument. will always return true. Useful for manually enabling or disabling a rarely used or joke statement. Can return false instead by inverting it with a NOT. Remember to update the header when adding or deleting the exclamation point.
 
 `True` `!True`
 
 ### VarInt
-A strange argument. VarInt references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value.
+A strange Set argument. VarInt references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value.
 
 `Varint:-5` `Varint:2000000000`
 
 ## Mission Related Arguments
-These arguments are simple and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no argument to check if a mission is selected or not. Check `Objective1` for a workaround.
+These arguments are all Checks and only contain 3 parts. The first is the keyword "Mission". The second determines what is checked and the last determines what you check against. As of writing there is no dedicated argument to check if a mission is selected or not. Use `Objective1` for a workaround.
 
 ### Complexity and Duration
 Takes an integer between 0 and 2 as its first part. Returns true if the given integer plus one equals the current mission's complexity/duration.
@@ -44,10 +46,10 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 `Mission:Biome:8`
 
 ### Objective1 and Objective2
-The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Objective1 can be used to check if a mission is selected. It will return true if the mission has no objective (Since no mission is selected it will have no objective). Both arguments have different objective index mappings.
+The primary/secondary objective. Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions objective index. Objective1 can be used to check if a mission is selected. It will return true if the mission is not in the mod's hard coded objective list (Since "no mission" can't be in the list).
 
 Primary Objective Indexes:\
--1 = No Objective
+-1 = No/Unknown Objective
 0 = Mining Expedition,
 1 = Egg Hunt,
 2 = On-site Refining,
@@ -58,6 +60,7 @@ Primary Objective Indexes:\
 7 = Industrial Sabotage
 
 Secondary Objective Indexes:\
+-1 = No/Unknown Objective
 0 = Alien Fossil,
 1 = Apoca Bloom,
 2 = Boolo Cap,
@@ -67,7 +70,7 @@ Secondary Objective Indexes:\
 6 = Gunk Seed,
 7 = Hollomite
 
-`Mission:Objective1:1` `Mission:Objective2:4`
+`Mission:Objective1:-1` `Mission:Objective2:4`
 
 ### Anomaly
 Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows:\
@@ -104,7 +107,7 @@ Takes an integer between 0 and 4 as its first part. Returns true if the given in
 `Mission:Hazard:0`
 
 ## Self
-The self argument is complex. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each check is checking. A check will fail if a parent check would have failed. For example if you're not driller but try to check the drillers perk slots the command will always fail.
+The self argument is a complex Set argument. It can have multiple different part lengths depending on what is to be checked. The different length self arguments are shown below with what each is doing. An argument will fail if a parent argument would have failed. For example if you're not driller but try to set the drillers perk slots the argument will always fail.
 
 ```
 Self
