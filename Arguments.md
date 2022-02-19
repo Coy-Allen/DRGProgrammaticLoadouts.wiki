@@ -154,7 +154,7 @@ Returns true if the number of unlocked perks slots is greater than or equal to t
 `22:{character index}:{perk type}:{amount}` `22:0:0:3`
 
 ### 23: Item Set [21]
-Returns true if the given item category and index corresponds to an owned item. Most categories only hold one item. Returns false if the item or category doesn't exist or isn't owned. Category indexes are as follows:\
+Returns true if the given item category and index corresponds to an owned item. Most categories only hold one item and some have no exposed use (flare & mining tool). Only checks if the item is unlocked, not if it is equipped. You can modify items even if they are not currently equipped. Returns false if the item or category doesn't exist or isn't owned. Category indexes are as follows:\
 0 = Primary Weapon,
 1 = Secondary Weapon,
 2 = Traversal Tool,
