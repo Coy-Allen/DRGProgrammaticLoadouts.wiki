@@ -74,7 +74,12 @@ Secondary Objective Indexes:\
 
 `14:-1` `15:4`
 
-### 16: Mission Anomaly Check
+### 16: Mission Hazard Check
+Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes base game whole number hazard levels.
+
+`16:0`
+
+### 17: Mission Anomaly Check
 Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows:\
 0 = Gold Rush,
 1 = Low Gravity,
@@ -85,9 +90,9 @@ Takes an integer between 0 and 7 as its first part. Returns true if the given in
 6 = Double XP,
 7 = Volatile Guts
 
-`16:3`
+`17:3`
 
-### 17: Mission Warning Check
+### 18: Mission Warning Check
 Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. DRG's generated mission object can theoretically support every single warning at once. Indexes are as follows:\
 0 = Exploder Infestation,
 1 = Shield Disruption,
@@ -101,12 +106,7 @@ Takes an integer between 0 and 10 as its first part. Returns true if the given i
 9 = Elite Threat,
 10 = Swarmageddon
 
-`17:6`
-
-### 18: Mission Hazard Check
-Takes an integer between 0 and 4 as its first part. Returns true if the given integer plus one is equal to the hazard level of the current mission. This is untested on mods that add or modify hazard levels and should be used with caution. Only recognizes base game whole number hazard levels.
-
-`18:0`
+`18:6`
 
 ### 19: Reserved
 This index is reserved for future use.
