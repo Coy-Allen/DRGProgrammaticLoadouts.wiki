@@ -222,3 +222,6 @@ Returns true if the specified upgrade tier is unlocked. Returns false if the ind
 Returns true if the given upgrade is currently owned or equipped. Returns false if the index is out of bounds or not owned.
 
 `27:{character index}:{catagory index}:{item index}:{upgrade tier index}:{upgrade index}` `self:class:0:Inventory:0:0:upgrade:4:1`
+
+### 28: WIP Equipped Perk Set [??]
+TODO: check if a perk is equipped in a slot and set the perk in a slot. Determine limits of set such as DRG's array order and overflow handling as well as how it handles duplicates.
