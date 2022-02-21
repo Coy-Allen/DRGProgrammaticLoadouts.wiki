@@ -18,6 +18,8 @@ This references a signed integer in the mod. This integer is set to 0 when the P
 ### 03: Integer Range Set
 This references the same internal integer as argument 02. If checked it will return true if the integer is between the first and second integer inclusive. If checked it will set the integer to a random number between the specified integers inclusive. This Set argument doesn't check itself before running.
 
+`3:-5:5` `3:0:6`
+
 ### 04-9: Reserved Range
 These indexes are reserved for future use.
 
