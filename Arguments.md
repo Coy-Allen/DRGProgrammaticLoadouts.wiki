@@ -20,7 +20,7 @@ This references the same internal integer as argument 02. If checked it will ret
 
 `3:-5:5` `3:0:6`
 
-# 04: [planned] Integer compare internal Set
+### 04: [planned] Integer compare internal Set
 NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check will return true if the internal integer is the same as the internal var. The integer can then be used in other commands with 'i' to make them always apply to the current character. Indexes are as follows:\
 0 = current character ID,
 1 = ???
@@ -29,7 +29,7 @@ NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check w
 true 4:0 28:i:0:0:IronWill
 ```
 
-### 04-9: Reserved Range
+### 05-09: Reserved Range
 These indexes are reserved for future use.
 
 ## Mission Arguments
