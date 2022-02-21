@@ -150,7 +150,7 @@ Born Ready, Deep Pockets, Elemental Insulation, Friendly, It's a Bug Thing, Resu
 `20:{perk type}:{perk name}` `20:0:ShieldLink` `20:1:TemperatureInsulation`
 
 ### 21: Current Character Check
-The character check works differently from all other self checks. Instead of checking if a character is unlocked (they are all unlocked by default), it checks if you are currently the specified character. Since the mod can only act upon the currently selected character this check is here to disallow checking items or properties of a non-selected character. It is required to organize your statements by character and as it is imposible to have a statement act upon two different characters. Indexes are as follows:\
+The character check works differently from all other self checks. Instead of checking if a character is unlocked (they are all unlocked by default), it checks if you are currently the specified character. Since the mod can only act upon the currently selected character this check is here to disallow checking items or properties of a non-selected character. It is recommended to organize statements by character as it is impossible to have a single argument act upon two different characters. Setting 'i' to the current character's index and using it in place of the arguments index is possible if you want an argument to always apply, however this is not recommended.  Indexes are as follows:\
 0 = Driller,
 1 = Engineer,
 2 = Gunner,
