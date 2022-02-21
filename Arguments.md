@@ -233,4 +233,4 @@ Returns true if the given upgrade is currently owned or equipped. Returns false 
 ### 28: Equipped Perk Set [22,20]
 Checks if a perk is equipped in a slot and can set perks in a slot. Doesn't check itself when like other arguments but checks two parents.
 
-`28:{character index}:{perk type}:{perk slot index}:{perk name}` `28:0:1:0:FieldMedic`
+`28:{character index}:{perk type}:{perk slot index}:{perk name}` `28:0:0:2:FieldMedic`
