@@ -11,7 +11,7 @@ Will always return either true or false respecting the NOT operand (!0 == 1). Us
 `0` `1`
 
 ### 02: Modifiable Integer Variable Set
-This references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex inter-statement control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value. This is the only Set argument that doesn't check itself before running.
+This references a signed integer in the mod. This integer is set to 0 when the Prog is ran. By setting and checking this integer it is possible to have more complex inter-statement control flow in the Prog. It can also be used as a simple way to switch/case between statements, theoretically giving you 4,294,967,295 loadouts instead of programmatically made ones. Will return true if the given integer is equal to the variables current value. This Set argument doesn't check itself before running.
 
 `2:-5` `2:2000000000`
 
@@ -140,7 +140,7 @@ Passive:\
 BornReady, DeepPockets, TemperatureInsulation, FriendlyFire, BugThing, Resupplier, MarathonGuy, FlareThrower, RedSugarRocks, Thorns, StrongBack, Vampire, ExpertDepositor\
 Born Ready, Deep Pockets, Elemental Insulation, Friendly, It's a Bug Thing, Resupplier, Second Wind, Strong Arm, Sweet Tooth, Thorns, Unstoppable, Vampire, Veteran Depositor\
 
-`20:{perk type}:{amount}` `20:0:ShieldLink` `20:1:TemperatureInsulation`
+`20:{perk type}:{perk name}` `20:0:ShieldLink` `20:1:TemperatureInsulation`
 
 ### 21: Current Character Check
 The character check works differently from all other self checks. Instead of checking if a character is unlocked (they are all unlocked by default), it checks if you are currently the specified character. Since the mod can only act upon the currently selected character this check is here to disallow checking items or properties of a non-selected character. It is required to organize your statements by character and as it is imposible to have a statement act upon two different characters. Indexes are as follows:\
@@ -223,5 +223,7 @@ Returns true if the given upgrade is currently owned or equipped. Returns false 
 
 `27:{character index}:{catagory index}:{item index}:{upgrade tier index}:{upgrade index}` `27:0:0:0:4:1`
 
-### 28: WIP Equipped Perk Set [??]
-TODO: check if a perk is equipped in a slot and set the perk in a slot. Determine limits of set such as DRG's array order and overflow handling as well as how it handles duplicates.
+### 28: Equipped Perk Set [22,20]
+Checks if a perk is equipped in a slot and can set perks in a slot. Doesn't check itself when like other arguments but checks two parents.
+
+`28:{character index}:{perk type}:{perk slot index}:{perk name}` `28:0:1:0:FieldMedic`
