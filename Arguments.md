@@ -29,8 +29,13 @@ NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check w
 true 4:0 28:i:0:0:IronWill
 ```
 
-### 05-09: Reserved Range
+### 05-08: Reserved Range
 These indexes are reserved for future use.
+
+### 09: Player Count Check
+Returns true if the given integer is equal to the current number of players in lobby or 0 if the current mission is set to solo only. so 0 = solo restricted, 1 = open to public/friends server but only you are in the lobby.
+
+`9:0` `9:4`
 
 ## Mission Arguments
 These arguments are all Checks and start with 1. As of writing there is no dedicated argument to check if a mission is selected or not. Use the first objective for a workaround.
