@@ -103,6 +103,7 @@ Takes an integer between 0 and 4 as its first part. Returns true if the given in
 
 ### 17: Mission Anomaly Check
 Takes an integer between 0 and 7 as its first part. Returns true if the given integer is equal to the missions anomaly index. Currently there is a hard coded limit of one anomaly per mission. Indexes are as follows:\
+-1 = No Anomaly,
 0 = Gold Rush,
 1 = Low Gravity,
 2 = Mineral Mania,
@@ -116,6 +117,7 @@ Takes an integer between 0 and 7 as its first part. Returns true if the given in
 
 ### 18: Mission Warning Check
 Takes an integer between 0 and 10 as its first part. Returns true if the given integer is equal to the warning index of any warning that currently applies to this mission. DRG's generated mission object can theoretically support every single warning at once. Indexes are as follows:\
+-1 = No Warnings,
 0 = Exploder Infestation,
 1 = Shield Disruption,
 2 = Mactera Plague,
