@@ -22,11 +22,11 @@ This references the same internal integer as argument 02. If checked it will ret
 
 ### 04: [planned] Integer compare internal Set
 NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check will return true if the internal integer is the same as the internal var. The integer can then be used in other commands with 'i' to make them always apply to the current character. Indexes are as follows:\
-0 = current character ID,
-1 = ???
+0 = statement index,
+1 = character ID
 
 ```
-true 4:0 28:i:0:0:IronWill
+true 4:1 28:i:0:0:IronWill
 ```
 
 ### 05: [planned] Statement Results Check
