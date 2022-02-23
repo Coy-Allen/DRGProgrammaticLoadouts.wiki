@@ -29,7 +29,12 @@ NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check w
 true 4:0 28:i:0:0:IronWill
 ```
 
-### 05-08: Reserved Range
+### 05: [planned] Statement Results Check
+NOT IMPLEMENTED. Given the statement index, returns what the final result of that statements conditions. Be careful as adding statements before the index that you are checking will make the check point to the wrong statement.
+
+`5:0`
+
+### 06-08: Reserved Range
 These indexes are reserved for future use.
 
 ### 09: Player Count Check
@@ -250,3 +255,8 @@ Returns true if the given upgrade is currently owned or equipped. Returns false 
 Checks if a perk is equipped in a slot and can set perks in a slot. Doesn't check itself when like other arguments but checks two parents.
 
 `28:{character index}:{perk type}:{perk slot index}:{perk name}` `28:0:0:1:FieldMedic`
+
+### 29: [planned] Current Beer Buff Check
+NOT IMPLEMENTED. Returns true if the current beer buff is equal to the one specified.
+
+`29:TODO`
