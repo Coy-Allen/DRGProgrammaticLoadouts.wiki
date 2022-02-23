@@ -257,6 +257,7 @@ Checks if a perk is equipped in a slot and can set perks in a slot. Doesn't chec
 `28:{character index}:{perk type}:{perk slot index}:{perk name}` `28:0:0:1:FieldMedic`
 
 ### 29: [planned] Current Beer Buff Check
-NOT IMPLEMENTED. Returns true if the current beer buff is equal to the one specified.
+NOT IMPLEMENTED. Returns true if the current beer buff is equal to the one specified. Buffs are as follows:\
+BackbreakerStout,DarkMorkite,PotsOGold,?,?,SkullCrusherAle,SlayerStout,?
 
-`29:TODO`
+`29:PotsOGold`
