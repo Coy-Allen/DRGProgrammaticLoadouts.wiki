@@ -258,6 +258,6 @@ Checks if a perk is equipped in a slot and can set perks in a slot. Doesn't chec
 
 ### 29: Current Beer Buff Check
 Returns true if the current beer buff is equal to the one specified. Buffs are as follows:\
-BackbreakerStout,DarkMorkite,PotsOGold,?,?,SkullCrusherAle,SlayerStout,?
+BackbreakerStout, DarkMorkite, PotsOGold, ?, ?, SkullCrusherAle, SlayerStout, ?
 
 `29:PotsOGold`
