@@ -20,8 +20,8 @@ This references the same internal integer as argument 02. If checked it will ret
 
 `3:-5:5` `3:0:6`
 
-### 04: [planned] Integer compare internal Set
-NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check will return true if the internal integer is the same as the internal var. The integer can then be used in other commands with 'i' to make them always apply to the current character. Indexes are as follows:\
+### 04:Integer compare internal Set
+Set the internal integer to the specified internal var. Check will return true if the internal integer is the same as the internal var. The integer can then be used in other commands with 'i' to make them always apply to the current character. Indexes are as follows:\
 0 = statement index,
 1 = character ID
 
@@ -29,8 +29,8 @@ NOT IMPLEMENTED. Set the internal integer to the specified internal var. Check w
 true 4:1 28:i:0:0:IronWill
 ```
 
-### 05: [planned] Statement Results Check
-NOT IMPLEMENTED. Given the statement index, returns what the final result of that statements conditions. Be careful as adding statements before the index that you are checking will make the check point to the wrong statement.
+### 05: Statement Results Check
+Given the statement index, returns what the final result of that statements conditions. Be careful as adding statements before the index that you are checking will make the check point to the wrong statement.
 
 `5:0`
 
@@ -256,8 +256,8 @@ Checks if a perk is equipped in a slot and can set perks in a slot. Doesn't chec
 
 `28:{character index}:{perk type}:{perk slot index}:{perk name}` `28:0:0:1:FieldMedic`
 
-### 29: [planned] Current Beer Buff Check
-NOT IMPLEMENTED. Returns true if the current beer buff is equal to the one specified. Buffs are as follows:\
+### 29: Current Beer Buff Check
+Returns true if the current beer buff is equal to the one specified. Buffs are as follows:\
 BackbreakerStout,DarkMorkite,PotsOGold,?,?,SkullCrusherAle,SlayerStout,?
 
 `29:PotsOGold`
